@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trollverse — Welcome</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@700&family=Permanent+Marker&family=Inter:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="paper-theme">
+    <header class="header torn-paper">
+      <div class="header-inner">
+        <a class="logo" href="/index.html" aria-label="Trollverse Home">
+          <img src="/assets/images/trollverse_logo.png" alt="Trollverse Logo" />
+          <span class="logo-text">Trollverse</span>
+        </a>
+        <nav class="nav">
+          <a class="nav-link scribble" href="/index.html">Home</a>
+          <a class="nav-link scribble" href="/gacha.html">Gacha</a>
+          <a class="nav-link scribble" href="/inventory.html">Inventory</a>
+          <a class="nav-link scribble" href="/marketplace.html">Marketplace</a>
+          <a class="nav-link scribble" href="/game.html">Game</a>
+          <a class="nav-link scribble" href="/whitepaper.html">Whitepaper</a>
+        </nav>
+        <div class="header-actions">
+          <button id="connectWallet" class="btn btn-scribble">Connect Wallet</button>
+          <a class="icon-btn" href="https://x.com/" target="_blank" rel="noopener" aria-label="Twitter/X">
+            <img src="/assets/sketch/icon-x.svg" alt="X" />
+          </a>
+          <a class="icon-btn" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram">
+            <img src="/assets/sketch/icon-telegram.svg" alt="Telegram" />
+          </a>
+          <button id="burger" class="burger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <div id="mobileDrawer" class="mobile-drawer">
+        <div class="drawer-inner">
+          <a class="nav-link" href="/index.html">Home</a>
+          <a class="nav-link" href="/gacha.html">Gacha</a>
+          <a class="nav-link" href="/inventory.html">Inventory</a>
+          <a class="nav-link" href="/marketplace.html">Marketplace</a>
+          <a class="nav-link" href="/game.html">Game</a>
+          <a class="nav-link" href="/whitepaper.html">Whitepaper</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- (1) Hero / Welcome -->
+      <section class="section hero paper">
+        <div class="hero-inner">
+          <h1 class="hero-title">Welcome to Trollverse 💀</h1>
+          <p class="hero-sub">Where memes evolve, chaos rolls, and trolls rule.</p>
+          <!-- Banner sits below the headline -->
+          <div class="hero-banner" aria-label="Trollverse banner"></div>
+        </div>
+      </section>
+
+      <!-- (2) Buy Token + Contract Buttons -->
+      <section class="section cta">
+        <div class="cta-row">
+          <a id="buyToken" class="btn btn-scribble glow" href="#" target="_blank" rel="noopener">Buy Token</a>
+          <button id="copyCA" class="btn btn-scribble outline">
+            <img src="/assets/sketch/icon-copy.svg" alt="Copy" />
+            <span>Copy CA</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- CA Modal -->
+      <div id="caModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="caModalTitle" style="display:none;">
+        <div class="modal-dialog">
+          <h3 id="caModalTitle" class="section-title">Contract Address</h3>
+          <p id="caModalText" class="mono">—</p>
+          <div class="modal-actions">
+            <button id="caCopyConfirm" class="btn btn-scribble glow">Copy</button>
+            <button id="caClose" class="btn btn-scribble outline">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- (2) CTA removed per request -->
+
+      <!-- (3) Live Token Widget -->
+      <section class="section live paper framed">
+        <h2 class="section-title">Live Stats</h2>
+        <div id="live-stats" class="stats-grid">
+          <div class="stat"><span>Price</span><strong id="stat-price">—</strong></div>
+          <div class="stat"><span>24h %</span><strong id="stat-change">—</strong></div>
+          <div class="stat"><span>Market Cap</span><strong id="stat-mcap">—</strong></div>
+          <div class="stat"><span>Volume</span><strong id="stat-volume">—</strong></div>
+          <div class="stat"><span>Liquidity</span><strong id="stat-liq">—</strong></div>
+          <div class="stat"><span>Holders</span><strong id="stat-holders">—</strong></div>
+          <div class="sparkline">
+            <canvas id="sparklineCanvas" width="300" height="60"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- (4) NFT Carousel -->
+      <section class="section carousel paper framed">
+        <div class="carousel-header">
+          <h2 class="section-title">Featured Trolls</h2>
+          <div class="carousel-controls">
+            <button class="arrow left" aria-label="Prev">
+              <img src="/assets/sketch/arrow-left.svg" alt="Prev" />
+            </button>
+            <button class="arrow right" aria-label="Next">
+              <img src="/assets/sketch/arrow-right.svg" alt="Next" />
+            </button>
+          </div>
+        </div>
+        <div class="carousel-track" id="nftCarousel">
+          <!-- Cards (placeholders) -->
+          <div class="card">
+            <div class="card-art"><img src="/assets/NFT/common_trollge.png" alt="Common Trollge" /></div>
+            <div class="card-meta"><span class="stars">★</span><strong>Common Trollge</strong></div>
+          </div>
+          <div class="card">
+            <div class="card-art"><img src="/assets/NFT/uncommon_trollge.png" alt="Uncommon Trollge" /></div>
+            <div class="card-meta"><span class="stars">★ ★</span><strong>Uncommon Trollge</strong></div>
+          </div>
+          <div class="card">
+            <div class="card-art"><img src="/assets/NFT/rare_trollge.png" alt="Rare Trollge" /></div>
+            <div class="card-meta"><span class="stars">★ ★ ★</span><strong>Rare Trollge</strong></div>
+          </div>
+          <div class="card">
+            <div class="card-art"><img src="/assets/NFT/epic_trollge.png" alt="Epic Trollge" /></div>
+            <div class="card-meta"><span class="stars">★ ★ ★ ★</span><strong>Epic Trollge</strong></div>
+          </div>
+          <div class="card">
+            <div class="card-art"><img src="/assets/NFT/legendary_trollge.png" alt="Legendary Trollge" /></div>
+            <div class="card-meta"><span class="stars">★ ★ ★ ★ ★</span><strong>Legendary Trollge</strong></div>
+          </div>
+        </div>
+        <div class="carousel-cta">
+          <a class="btn btn-scribble glow" href="/gacha.html">Roll Troll 🎰</a>
+        </div>
+      </section>
+
+      <!-- (5) Roadmap -->
+      <section class="section roadmap">
+        <h2 class="section-title">Roadmap</h2>
+        <div class="roadmap-strip">
+          <div class="note rotated">
+            <img src="/assets/sketch/checkbox.svg" alt="checkbox" />
+            <span>✅ Launch Token</span>
+          </div>
+          <div class="note rotated">
+            <img src="/assets/sketch/checkbox.svg" alt="checkbox" />
+            <span>📺 Daily Dev Streams</span>
+          </div>
+          <div class="note rotated">
+            <img src="/assets/sketch/checkbox.svg" alt="checkbox" />
+            <span>🎰 Gacha Live</span>
+          </div>
+          <div class="note rotated">
+            <img src="/assets/sketch/checkbox.svg" alt="checkbox" />
+            <span>🎮 Game Alpha</span>
+          </div>
+          <div class="note rotated">
+            <img src="/assets/sketch/checkbox.svg" alt="checkbox" />
+            <span>🛠 Marketplace + Ecosystem</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- (6) Tokenomics -->
+      <section class="section tokenomics paper">
+        <h2 class="section-title">Tokenomics</h2>
+        <div class="tokenomics-strip">
+          <div class="note rotated"><span class="dot" style="background:#CF2CFF"></span><strong>Community</strong></div>
+          <div class="note rotated"><span class="dot" style="background:#6EE0FF"></span><strong>Liquidity</strong></div>
+          <div class="note rotated"><span class="dot" style="background:#FF3A6E"></span><strong>Treasury</strong></div>
+          <div class="note rotated"><span class="dot hatch"></span><strong>Team</strong></div>
+          <div class="note rotated"><span class="dot" style="background:#F5F3EA;border:1px solid #0D0E12"></span><strong>Airdrops</strong></div>
+        </div>
+        <p class="disclaimer">Meme token, no promises, just chaos.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <img class="ink-divider" src="/assets/sketch/divider-ink.svg" alt="divider" />
+      <div class="footer-inner">
+        <div class="footer-left">© 2025 Trollverse</div>
+        <div class="footer-center"><a class="btn btn-scribble outline" href="/whitepaper.html">Whitepaper</a></div>
+        <div class="footer-right">
+          <a class="icon-btn" href="https://x.com/" target="_blank" rel="noopener"><img src="/assets/sketch/icon-x.svg" alt="X" /></a>
+          <a class="icon-btn" href="https://t.me/" target="_blank" rel="noopener"><img src="/assets/sketch/icon-telegram.svg" alt="Telegram" /></a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/scripts/main.js"></script>
+    <script src="/scripts/live-token.js"></script>
+  </body>
+</html>
